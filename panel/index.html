@@ -83,9 +83,11 @@ function armar(res){
   var g = {}, orden = [];
   res.filas.forEach(function(f){
     var get = function(k){ return ix[k] == null ? '' : f.v[ix[k]]; };
-    var key = get('Carpeta') || ('f' + f.fila);
-    if (!g[key]) { g[key] = { key: key, carpeta: get('Carpeta'), filas: [], tramites: [], nombre: get('Nombre'), para: get('Para'), fecha: get('Fecha'), estado: '', nota: '' }; orden.push(key); }
+    var nom = norm(get('Nombre')).replace(/\s+/g, ' ').trim();
+    var key = (nom && nom !== 'sin nombre') ? 'n:' + nom : (get('Carpeta') || ('f' + f.fila));
+    if (!g[key]) { g[key] = { key: key, carpetas: [], filas: [], tramites: [], nombre: get('Nombre'), para: get('Para'), fecha: get('Fecha'), estado: '', nota: '' }; orden.push(key); }
     var p = g[key];
+    if (get('Carpeta') && p.carpetas.indexOf(get('Carpeta')) < 0) p.carpetas.push(get('Carpeta'));
     var campos = c.map(function(k, i){ return [k, f.v[i]]; }).filter(function(x){ return x[1] !== '' && !OCULTAS.test(x[0]); });
     p.filas.push({ fila: f.fila, tramite: get('Trámite'), fecha: get('Fecha'), campos: campos });
     if (p.tramites.indexOf(get('Trámite')) < 0) p.tramites.push(get('Trámite'));
@@ -130,7 +132,7 @@ function tarjeta(p){
   h += '<span class="meta">' + esc(p.fecha) + '</span>';
   h += '<span class="st st-' + p.estado.replace(/\s/g, '-') + '">' + esc(p.estado) + '</span></div>';
   h += '<div class="body"><div class="acts">';
-  if (p.carpeta) h += '<a class="pri" href="' + esc(p.carpeta) + '" target="_blank" rel="noopener">Abrir documentación</a>';
+  p.carpetas.forEach(function(u, i){ h += '<a class="pri" href="' + esc(u) + '" target="_blank" rel="noopener">Abrir documentación' + (p.carpetas.length > 1 ? ' ' + (i + 1) : '') + '</a>'; });
   h += '<select data-act="estado">' + ESTADOS.map(function(e){ return '<option' + (e === p.estado ? ' selected' : '') + '>' + e + '</option>'; }).join('') + '</select>';
   h += '<button data-act="todo">Copiar todo</button><span class="save"></span></div>';
   p.filas.forEach(function(f){
