@@ -84,14 +84,15 @@ function armar(res){
   res.filas.forEach(function(f){
     var get = function(k){ return ix[k] == null ? '' : f.v[ix[k]]; };
     var nom = norm(get('Nombre')).replace(/\s+/g, ' ').trim();
-    var key = (nom && nom !== 'sin nombre') ? 'n:' + nom : (get('Carpeta') || ('f' + f.fila));
+    var est = get('Estado') || 'Nueva', fin = est === 'Cerrada' || est === 'Descartada';
+    var key = ((nom && nom !== 'sin nombre') ? 'n:' + nom : (get('Carpeta') || ('f' + f.fila))) + (fin ? '|' + est : '');
     if (!g[key]) { g[key] = { key: key, carpetas: [], filas: [], tramites: [], nombre: get('Nombre'), para: get('Para'), fecha: get('Fecha'), estado: '', nota: '' }; orden.push(key); }
     var p = g[key];
     if (get('Carpeta') && p.carpetas.indexOf(get('Carpeta')) < 0) p.carpetas.push(get('Carpeta'));
     var campos = c.map(function(k, i){ return [k, f.v[i]]; }).filter(function(x){ return x[1] !== '' && !OCULTAS.test(x[0]); });
     p.filas.push({ fila: f.fila, tramite: get('Trámite'), fecha: get('Fecha'), campos: campos });
     if (p.tramites.indexOf(get('Trámite')) < 0) p.tramites.push(get('Trámite'));
-    p.estado = get('Estado') || p.estado || 'Nueva';
+    p.estado = est;
     p.nota = get('Nota del panel') || p.nota;
     p.fecha = get('Fecha') || p.fecha;
     var ap = get('Apellidos') || get('Apellidos del menor');
