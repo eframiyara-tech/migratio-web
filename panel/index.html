@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es"><head><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Migratio</title>
+<link rel="icon" href="../favicon-32.png">
+<style>
+:root{--navy:#26243d;--burg:#8c2f45;--teal:#295a63;--sand:#efe6d3;--paper:#fcfaf5;--ink:#1f1d30;--soft:#5d5a6b;--line:#e2d7c1;--white:#fff;--ok:#2f6b4f;--warn:#9a6a12}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:17px;margin:0 12px 0 0;font-weight:600;letter-spacing:.01em}
+header input,header select{font:inherit;padding:8px 10px;border-radius:8px;border:0;min-width:0}
+header input{flex:1 1 220px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px 0;max-width:1100px;margin:0 auto}
+.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.tab b{font-weight:600;margin-left:4px;color:var(--soft)}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}.tab.on b{color:#cfcbe6}
+main{max-width:1100px;margin:0 auto;padding:12px 16px 60px;display:grid;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 14px;cursor:pointer}
+.top .nom{font-weight:700;font-size:16px;letter-spacing:.01em}
+.top .meta{color:var(--soft);font-size:13px}
+.pill{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--sand);color:var(--navy);white-space:nowrap}
+.pill.menor{background:#f3e3e7;color:var(--burg)}
+.pill.ex{background:#fdf0d8;color:var(--warn)}
+.st{margin-left:auto;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid currentColor}
+.st-Nueva{color:var(--burg)}.st-Turno-pedido{color:var(--warn)}.st-Turno-asignado{color:var(--teal)}.st-Cerrada{color:var(--ok)}.st-Descartada{color:#888}
+.body{display:none;border-top:1px solid var(--line);padding:12px 14px 14px}
+.card.open .body{display:block}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.acts a,.acts button{font:inherit;font-size:14px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--navy);text-decoration:none;cursor:pointer}
+.acts a.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.acts select{font:inherit;font-size:14px;padding:7px 8px;border-radius:8px;border:1px solid var(--line)}
+h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:14px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.f{border:1px solid var(--line);border-radius:8px;padding:6px 9px;cursor:copy;position:relative;background:#fffdf9}
+.f:hover{border-color:var(--navy)}
+.f small{display:block;font-size:11.5px;color:var(--soft)}
+.f span{display:block;font-weight:600;word-break:break-word}
+.f.copied::after{content:"Copiado";position:absolute;top:5px;right:8px;font-size:11px;color:var(--ok);font-weight:700}
+.tr{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.tr:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.tr-h{font-weight:700;color:var(--burg);font-size:14px;margin-bottom:4px}
+textarea{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;min-height:56px;resize:vertical}
+.save{font-size:12px;color:var(--ok);margin-left:6px}
+details summary{cursor:pointer;color:var(--soft);font-size:13px;margin-top:10px}
+.empty{color:var(--soft);text-align:center;padding:40px 0}
+@media (max-width:560px){.st{margin-left:0}.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header>
+  <h1>Solicitudes · Migratio</h1>
+  <input id="q" type="search" placeholder="Buscar nombre, apellido, DNI, domicilio…">
+  <select id="tr"><option value="">Todos los trámites</option></select>
+</header>
+<div class="tabs" id="tabs"></div>
+<main id="list"><p class="empty">Cargando…</p></main>
+<form id="login" style="display:none;max-width:360px;margin:60px auto;padding:0 16px"><p style="color:var(--soft)">Clave del panel</p><input id="clave" type="password" autocomplete="current-password" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px"><button style="margin-top:10px;font:inherit;padding:9px 16px;border-radius:8px;border:0;background:var(--navy);color:#fff">Entrar</button><p id="lerr" style="color:var(--burg)"></p></form>
+<script>
+var ESTADOS = ['Nueva','Turno pedido','Turno asignado','Cerrada','Descartada'];
+var CLAVE = /nombre completo|apellidos|nombres|fecha de nacimiento|lugar de nacimiento|domicilio completo|c[oó]digo postal|estatura|color de ojos|sexo|estado civil|correo|celular|n[uú]mero|c[oó]digo fiscal|modalidad|qu[eé] fechas|fechas en que|nota para prenot|cónyuge|conyuge|consulado que/i;
+var OCULTAS = /^(Fecha|Trámite|Para|Nombre|Carpeta|Estado|Nota del panel|Recorte automático)$/;
+var D = null, filtro = 'activas';
+
+var TOK = ''; try { TOK = localStorage.getItem('mg-panel') || ''; } catch (x) {}
+var API = 'https://script.google.com/macros/s/AKfycbz7s0UPIiovK_RIibkm4n3O5BonLoH0TbNrUy1Q9CE910eDViCmtk4Bat8M2XPZ1B72/exec';
+function run(fn, args, ok){
+  var body = { accion: fn, tok: TOK };
+  if (fn === 'guardar') { body.filas = args[0]; body.estado = args[1]; body.nota = args[2]; }
+  var fallo = function(m){ if (/clave|bloquead/i.test(m)) pedir(m); else alert('Error: ' + m); };
+  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if (j && j.ok) ok(j.res); else fallo(j && j.error || 'Sin respuesta'); })
+    .catch(function(){ fallo('No se pudo conectar. Revisá la conexión y recargá.'); });
+}
+function pedir(m){ try { localStorage.removeItem('mg-panel'); } catch (x) {} document.getElementById('list').style.display = 'none'; document.getElementById('login').style.display = 'block'; document.getElementById('lerr').textContent = TOK ? m.replace(/^Error:\s*/, '') : ''; document.getElementById('clave').focus(); }
+function cargar(){ run('datos', [], function(res){ try { localStorage.setItem('mg-panel', TOK); } catch (x) {} document.getElementById('login').style.display = 'none'; document.getElementById('list').style.display = ''; D = armar(res); var ts = {}; D.forEach(function(p){ p.tramites.forEach(function(t){ ts[t] = 1; }); }); document.getElementById('tr').innerHTML = '<option value="">Todos los trámites</option>' + Object.keys(ts).sort().map(function(t){ return '<option>' + esc(t) + '</option>'; }).join(''); pintar(); }); }
+document.getElementById('login').addEventListener('submit', function(e){ e.preventDefault(); TOK = document.getElementById('clave').value.trim(); document.getElementById('lerr').textContent = 'Verificando…'; cargar(); });
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+
+function armar(res){
+  var c = res.cols, ix = {}; c.forEach(function(k, i){ ix[k] = i; });
+  var g = {}, orden = [];
+  res.filas.forEach(function(f){
+    var get = function(k){ return ix[k] == null ? '' : f.v[ix[k]]; };
+    var key = get('Carpeta') || ('f' + f.fila);
+    if (!g[key]) { g[key] = { key: key, carpeta: get('Carpeta'), filas: [], tramites: [], nombre: get('Nombre'), para: get('Para'), fecha: get('Fecha'), estado: '', nota: '' }; orden.push(key); }
+    var p = g[key];
+    var campos = c.map(function(k, i){ return [k, f.v[i]]; }).filter(function(x){ return x[1] !== '' && !OCULTAS.test(x[0]); });
+    p.filas.push({ fila: f.fila, tramite: get('Trámite'), fecha: get('Fecha'), campos: campos });
+    if (p.tramites.indexOf(get('Trámite')) < 0) p.tramites.push(get('Trámite'));
+    p.estado = get('Estado') || p.estado || 'Nueva';
+    p.nota = get('Nota del panel') || p.nota;
+    p.fecha = get('Fecha') || p.fecha;
+    var ap = get('Apellidos') || get('Apellidos del menor');
+    if (ap) p.familia = ap.toUpperCase();
+    if (get('Qué modalidad querés') || get('Qué modalidad quieren')) p.modalidad = get('Qué modalidad querés') || get('Qué modalidad quieren');
+    p.texto = norm(p.nombre + ' ' + campos.map(function(x){ return x[1]; }).join(' '));
+  });
+  var personas = orden.map(function(k){ return g[k]; });
+  personas.sort(function(a, b){ return fechaNum(b.fecha) - fechaNum(a.fecha); });
+  return personas;
+}
+function fechaNum(s){ var m = String(s).match(/(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/); return m ? +(m[3] + m[2] + m[1] + m[4] + m[5]) : 0; }
+
+function pintar(){
+  var q = norm(document.getElementById('q').value).trim(), tr = document.getElementById('tr').value;
+  var cuenta = { activas: 0, todas: D.length }; ESTADOS.forEach(function(e){ cuenta[e] = 0; });
+  D.forEach(function(p){ cuenta[p.estado] = (cuenta[p.estado] || 0) + 1; if (p.estado !== 'Cerrada' && p.estado !== 'Descartada') cuenta.activas++; });
+  var tabs = [['activas','Activas']].concat(ESTADOS.map(function(e){ return [e, e]; })).concat([['todas','Todas']]);
+  document.getElementById('tabs').innerHTML = tabs.map(function(t){ return '<button class="tab' + (filtro === t[0] ? ' on' : '') + '" data-f="' + esc(t[0]) + '">' + esc(t[1]) + '<b>' + (cuenta[t[0]] || 0) + '</b></button>'; }).join('');
+  var vis = D.filter(function(p){
+    if (filtro === 'activas' && (p.estado === 'Cerrada' || p.estado === 'Descartada')) return false;
+    if (filtro !== 'activas' && filtro !== 'todas' && p.estado !== filtro) return false;
+    if (tr && p.tramites.indexOf(tr) < 0) return false;
+    if (q && q.split(/\s+/).some(function(w){ return p.texto.indexOf(w) < 0; })) return false;
+    return true;
+  });
+  document.getElementById('list').innerHTML = vis.length ? vis.map(tarjeta).join('') : '<p class="empty">No hay solicitudes con este filtro.</p>';
+}
+
+function tarjeta(p){
+  var abierta = abiertas[p.key] ? ' open' : '';
+  var h = '<article class="card' + abierta + '" data-k="' + esc(p.key) + '"><div class="top">';
+  h += '<span class="nom">' + esc(p.nombre) + '</span>';
+  p.tramites.forEach(function(t){ h += '<span class="pill">' + esc(t) + '</span>'; });
+  if (/menor/i.test(p.para)) h += '<span class="pill menor">Menor</span>';
+  if (p.modalidad && /expr/i.test(p.modalidad)) h += '<span class="pill ex">Exprés</span>';
+  if (p.familia) h += '<span class="meta">Familia ' + esc(p.familia) + '</span>';
+  h += '<span class="meta">' + esc(p.fecha) + '</span>';
+  h += '<span class="st st-' + p.estado.replace(/\s/g, '-') + '">' + esc(p.estado) + '</span></div>';
+  h += '<div class="body"><div class="acts">';
+  if (p.carpeta) h += '<a class="pri" href="' + esc(p.carpeta) + '" target="_blank" rel="noopener">Abrir documentación</a>';
+  h += '<select data-act="estado">' + ESTADOS.map(function(e){ return '<option' + (e === p.estado ? ' selected' : '') + '>' + e + '</option>'; }).join('') + '</select>';
+  h += '<button data-act="todo">Copiar todo</button><span class="save"></span></div>';
+  p.filas.forEach(function(f){
+    var clave = f.campos.filter(function(x){ return CLAVE.test(x[0]); }), resto = f.campos.filter(function(x){ return !CLAVE.test(x[0]); });
+    h += '<div class="tr"><div class="tr-h">' + esc(f.tramite) + ' · ' + esc(f.fecha) + '</div>';
+    h += '<h3>Para Prenot@mi</h3><div class="grid">' + clave.map(campo).join('') + '</div>';
+    if (resto.length) h += '<details><summary>Más datos (' + resto.length + ')</summary><div class="grid" style="margin-top:6px">' + resto.map(campo).join('') + '</div></details>';
+    h += '</div>';
+  });
+  h += '<h3>Nota</h3><textarea data-act="nota" placeholder="Turno asignado, fecha, lo que falta…">' + esc(p.nota) + '</textarea>';
+  h += '</div></article>';
+  return h;
+}
+function campo(x){ return '<div class="f" data-c="' + esc(x[1]) + '"><small>' + esc(x[0]) + '</small><span>' + esc(x[1]) + '</span></div>'; }
+
+var abiertas = {};
+function persona(el){ var k = el.closest('.card').getAttribute('data-k'); return D.filter(function(p){ return p.key === k; })[0]; }
+function copiar(t, el){ navigator.clipboard.writeText(t).then(function(){ if (!el) return; el.classList.add('copied'); setTimeout(function(){ el.classList.remove('copied'); }, 1200); }); }
+function guardar(p, card){
+  var s = card.querySelector('.save'); s.textContent = 'Guardando…';
+  run('guardar', [p.filas.map(function(f){ return f.fila; }), p.estado, p.nota], function(){ s.textContent = 'Guardado'; setTimeout(function(){ s.textContent = ''; }, 1500); });
+}
+
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if (t.closest('.tab')) { filtro = t.closest('.tab').getAttribute('data-f'); pintar(); return; }
+  if (t.closest('.top')) { var c = t.closest('.card'), k = c.getAttribute('data-k'); abiertas[k] = !abiertas[k]; c.classList.toggle('open'); return; }
+  var f = t.closest('.f'); if (f) { copiar(f.getAttribute('data-c'), f); return; }
+  if (t.getAttribute('data-act') === 'todo') {
+    var p = persona(t);
+    copiar(p.filas.map(function(r){ return r.tramite + '\n' + r.campos.map(function(x){ return x[0] + ': ' + x[1]; }).join('\n'); }).join('\n\n'), null);
+    t.textContent = 'Copiado'; setTimeout(function(){ t.textContent = 'Copiar todo'; }, 1200);
+  }
+});
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if (t.getAttribute('data-act') === 'estado') { var p = persona(t), card = t.closest('.card'); p.estado = t.value; guardar(p, card); pintar(); }
+  if (t.getAttribute('data-act') === 'nota') { var p2 = persona(t); p2.nota = t.value; guardar(p2, t.closest('.card')); }
+  if (t.id === 'tr') pintar();
+});
+document.getElementById('q').addEventListener('input', pintar);
+
+if (TOK) cargar(); else pedir('');
+</script>
+</body></html>
