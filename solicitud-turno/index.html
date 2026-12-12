@@ -29,6 +29,11 @@
   .sf-hero .wrap { padding-block: clamp(28px, 5vw, 52px); grid-template-columns: 1fr; }
   .sf-hero h1 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.08; margin-bottom: 14px; max-width: 18ch; }
   .sf-hero .lead { margin-bottom: 0; max-width: 58ch; }
+  .sf-flow { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; max-width: 70ch; }
+  .sf-flow li { display: flex; align-items: center; gap: 10px; font-size: .95rem; font-weight: 600; }
+  .sf-flow b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--burgundy); color: var(--white); font-size: .85rem; }
+  .sf-priv { margin-top: 16px; max-width: 70ch; font-size: .92rem; color: var(--ink-soft); }
+  .sf-priv a { font-weight: 700; }
   .sf-sec { padding-block: clamp(32px, 5vw, 56px) clamp(64px, 9vw, 112px); scroll-margin-top: 96px; }
   .sf-wrap { max-width: 780px; }
   .sf-card { background: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: clamp(22px, 4vw, 40px); box-shadow: 0 18px 40px -28px rgba(38, 36, 61, .45); }
@@ -193,6 +198,7 @@
   <div class="wrap nav-row">
     <a href="../" class="brand" aria-label="Migratio Gestoría, inicio"><img src="../logo-v3.png" alt="Migratio Gestoría"></a>
     <nav class="links" aria-label="Secciones">
+      <a href="../turnos-consulado-italiano/">Turnos Italia</a>
       <div class="dd">
         <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-italia">Italia<svg class="dd-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>
         <div class="dd-menu" id="dd-italia">
@@ -225,6 +231,7 @@
   <nav class="mnav" id="mnav" aria-label="Secciones" hidden>
     <div class="wrap">
       <a href="../">Inicio</a>
+      <a href="../turnos-consulado-italiano/">Turnos en el consulado italiano</a>
       <span class="mnav-h mono">Italia</span>
       <a class="sub" href="../ciudadania-italiana/">Ciudadanía italiana</a>
       <a class="sub" href="../juicio-ciudadania-italiana/">Juicio de ciudadanía</a>
@@ -237,6 +244,8 @@
       <span class="mnav-h mono">Visas</span>
       <a class="sub" href="../visa-estados-unidos/">Estados Unidos</a>
       <a class="sub" href="../visas-oceania/">Australia, Nueva Zelanda y Bali</a>
+      <span class="mnav-h mono">Argentina</span>
+      <a class="sub" href="../tramites-argentinos-exterior/">Trámites argentinos desde el exterior</a>
       <span class="mnav-h mono">Más</span>
       <a class="sub" href="../#genealogia">Genealogía</a>
       <a class="sub" href="../#tramites">Todos los trámites</a>
@@ -255,6 +264,12 @@
         <span class="mono kicker">Consulado italiano · Solicitud de turno</span>
         <h1>Tus datos para pedir el turno</h1>
         <p class="lead">Completá este formulario una sola vez y con cuidado: con estos datos gestionamos tu turno en el Consulado. Si todavía no hablaste con nosotros, al recibirlo te escribimos para confirmarte los honorarios antes de pedir el turno; se abonan después de obtenerlo.</p>
+        <ol class="sf-flow">
+          <li><b>1</b>Cargás tus datos y tu documentación, o la mandás después.</li>
+          <li><b>2</b>Te escribimos por WhatsApp para confirmar.</li>
+          <li><b>3</b>Pedimos el turno y pagás recién cuando lo tenés.</li>
+        </ol>
+        <p class="sf-priv">Tus documentos se usan solo para tu trámite y no se comparten con nadie más que el consulado. <a href="../privacidad/">Política de privacidad</a> · ¿Preferís mandarlo por WhatsApp? <a href="https://wa.me/5492616530445?text=Hola%2C%20Migratio.%20Prefiero%20mandar%20los%20datos%20del%20turno%20por%20WhatsApp." target="_blank" rel="noopener">Escribinos</a>.</p>
       </div>
     </div>
   </section>
@@ -288,13 +303,14 @@
       <a href="../ciudadania-espanola/">Ciudadanía española</a>
       <a href="../visa-estados-unidos/">Visa EEUU</a>
       <a href="../visas-oceania/">Visas Oceanía</a>
+      <a href="../tramites-argentinos-exterior/">Trámites argentinos desde el exterior</a>
       <a href="../#genealogia">Genealogía</a>
       <a href="../#contacto">Contacto</a>
     </nav>
   </div>
   <div class="wrap f-legal">
     <span>© <span id="year">2026</span> Migratio Gestoría. Todos los derechos reservados.</span>
-    <span>migratio.gestoria@gmail.com · +54 9 2616 53-0445</span>
+    <span>migratio.gestoria@gmail.com · +54 9 2616 53-0445 · <a href="../privacidad/">Privacidad</a></span>
   </div>
 </footer>
 
@@ -939,7 +955,7 @@
       if (!list.length) body.lastChild.querySelector('.sf-edit').hidden = true;
       else if (files.later) addDoc('Envío', 'Después, por WhatsApp o correo'); else list.forEach(function (s) { if (files[s[0]]) addDoc(flabel(files[s[0]]), files[s[0]].name); });
       var ok = el('label', 'sf-ok'), cb = el('input'); cb.type = 'checkbox'; cb.id = 'sf-okc';
-      ok.appendChild(cb); ok.appendChild(el('span', '', 'Confirmo que los datos son correctos y autorizo a Migratio Gestoría a usarlos, junto con la documentación adjunta, para gestionar el turno.'));
+      ok.appendChild(cb); var okt = el('span', '', 'Confirmo que los datos son correctos y autorizo a Migratio Gestoría a usarlos, junto con la documentación adjunta, para gestionar el turno. '); var okl = el('a', '', 'Política de privacidad'); okl.href = '../privacidad/'; okl.target = '_blank'; okl.rel = 'noopener'; okt.appendChild(okl); ok.appendChild(okt);
       body.appendChild(ok);
       var err = el('span', 'sf-err'); err.hidden = true; err.setAttribute('role', 'alert'); body.appendChild(err);
       var nav = el('div', 'sf-nav'), back = btn('sf-back', 'Volver', function () { if (list.length) attach(true); else { st.i = all.length - 1; step(true); } });
