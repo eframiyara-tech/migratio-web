@@ -384,9 +384,9 @@
                 <label class="sf-opt"><input type="radio" name="pasaporte" value="si" required><span>Sí</span></label>
                 <label class="sf-opt"><input type="radio" name="pasaporte" value="no"><span>No</span></label>
               </div></fieldset>
-            <label class="sf-ok"><input type="checkbox" id="ra-ok" required><span>Acepto que Migratio use estos datos para armar y mandarme el reclamo. <a href="../privacidad/">Política de privacidad</a></span></label>
+            <label class="sf-ok"><input type="checkbox" id="ra-ok" required><span>Acepto que Migratio use estos datos para armar el reclamo y enviármelo por email. Yo lo envío al consulado. <a href="../privacidad/">Política de privacidad</a></span></label>
             <p class="sf-err" id="ra-err" role="alert" hidden></p>
-            <div class="sf-nav sf-end"><button class="btn btn-primary" type="submit" id="ra-send">Mandarme el reclamo</button></div>
+            <div class="sf-nav sf-end"><button class="btn btn-primary" type="submit" id="ra-send">Recibir el reclamo por email</button></div>
           </form>
         </div>
       </div>
@@ -588,7 +588,7 @@
           document.getElementById('ra-done').focus();
         })
         .catch(function () {
-          btn.disabled = false; btn.textContent = 'Mandarme el reclamo';
+          btn.disabled = false; btn.textContent = 'Recibir el reclamo por email';
           err.innerHTML = 'No pudimos enviarlo. Probá de nuevo en un rato o <a href="https://wa.me/5492616530445?text=Hola%2C%20Migratio.%20Quiero%20reclamar%20mi%20inscripci%C3%B3n%20en%20el%20AIRE." target="_blank" rel="noopener">escribinos por WhatsApp</a>.';
           err.hidden = false;
         });
