@@ -52,7 +52,7 @@
    "name": "Migratio Gestoría",
    "url": "https://migratiogestoria.com/",
    "telephone": "+5492616530445",
-   "email": "migratio.gestoria@gmail.com"
+   "email": "contacto@migratiogestoria.com"
   }
  },
  {
@@ -346,6 +346,7 @@
               <option value="juicio">Juicio de ciudadanía italiana</option>
               <option value="turnos">Turno en el consulado italiano</option>
               <option value="codice">Codice fiscale</option>
+              <option value="aire">Inscripción en el AIRE</option>
               <option value="espanola">Ciudadanía española</option>
               <option value="argentina">Ciudadanía argentina</option>
               <option value="eeuu">Visa para Estados Unidos</option>
@@ -390,10 +391,10 @@
         </div>
         <div class="contact">
           <div class="c-top"><span class="c-ico"><svg aria-hidden="true"><use href="#ic-mail"/></svg></span><span class="mono">Email</span></div>
-          <span class="value">migratio.gestoria@gmail.com</span>
+          <span class="value">contacto@migratiogestoria.com</span>
           <div class="actions">
-            <a class="chip-btn" href="mailto:migratio.gestoria@gmail.com">Escribir email</a>
-            <button class="copy-link copy" data-copy="migratio.gestoria@gmail.com" data-what="Email" aria-label="Copiar email"><svg aria-hidden="true"><use href="#ic-copy"/></svg><span class="lbl">Copiar</span></button>
+            <a class="chip-btn" href="mailto:contacto@migratiogestoria.com">Escribir email</a>
+            <button class="copy-link copy" data-copy="contacto@migratiogestoria.com" data-what="Email" aria-label="Copiar email"><svg aria-hidden="true"><use href="#ic-copy"/></svg><span class="lbl">Copiar</span></button>
           </div>
           <span class="sr-only copy-status" role="status"></span>
         </div>
@@ -433,7 +434,7 @@
   </div>
   <div class="wrap f-legal">
     <span>© <span id="year">2026</span> Migratio Gestoría. Todos los derechos reservados.</span>
-    <span>migratio.gestoria@gmail.com · +54 9 2616 53-0445 · <a href="../privacidad/">Privacidad</a></span>
+    <span>contacto@migratiogestoria.com · +54 9 2616 53-0445 · <a href="../privacidad/">Privacidad</a></span>
   </div>
 </footer>
 
@@ -497,6 +498,7 @@
       antIt: ['Tu antepasado italiano más cercano', [['Padre o madre', 'Mi antepasado italiano más cercano es mi padre o mi madre.'], ['Abuelo o abuela', 'Mi antepasado italiano más cercano es mi abuelo o mi abuela.'], ['Bisabuelo o bisabuela', 'Mi antepasado italiano más cercano es mi bisabuelo o mi bisabuela.'], ['Tatarabuelo o anterior', 'Mi antepasado italiano más cercano es un tatarabuelo o anterior.'], ['Todavía no lo sé', 'Todavía no sé en qué generación está mi antepasado italiano.']]],
       espQue: ['Qué necesitás tramitar', [['Nacionalidad por residencia', 'Me interesa la nacionalidad española por residencia.'], ['Inscripción de hijos menores', 'Quiero inscribir a mis hijos menores como españoles.'], ['Visado de residencia', 'Necesito un visado de residencia para España.'], ['Búsqueda de actas españolas', 'Necesito buscar actas en España.'], ['Seguimiento de mi solicitud por Ley de Memoria Democrática', 'Ya presenté mi solicitud por la Ley de Memoria Democrática y necesito seguimiento.'], ['Otra consulta', '']]],
       cfSit: ['¿Sos ciudadano italiano?', [['Sí, inscripto en el AIRE', 'Soy ciudadano italiano inscripto en el AIRE.'], ['Sí, pero no sé si estoy en el AIRE', 'Soy ciudadano italiano, pero no sé si estoy inscripto en el AIRE.'], ['No', 'No soy ciudadano italiano.']]],
+      aireSit: ['Tu situación', [['Me reconocieron la ciudadanía y no figuro', 'Me reconocieron la ciudadanía italiana y no figuro inscripto en el AIRE.'], ['Ya reclamé y no me respondieron', 'Ya mandé el reclamo al consulado y no me respondieron.'], ['Tengo que actualizar mis datos', 'Tengo que actualizar mis datos en el AIRE.']]],
       actas: ['Actas', [['Tengo todas', 'Tengo todas las actas.'], ['Tengo algunas', 'Tengo algunas actas.'], ['Todavía no tengo ninguna', 'Todavía no tengo actas.'], ['No sé cuáles necesito', 'No sé qué actas necesito.']]],
       sitAr: ['Tu situación', [['Soy hijo/a de argentino/a y nací en el exterior', 'Soy hijo/a de argentino/a y nací en el exterior.'], ['Soy extranjero/a y vivo en Argentina', 'Soy extranjero/a y vivo en Argentina.'], ['Otra situación', '']]],
       eeuu: ['Tipo de trámite', [['Primera visa', 'Sería mi primera visa.'], ['Renovación', 'Quiero renovar mi visa.']]],
@@ -516,6 +518,7 @@
       turnos: ['un turno en el consulado italiano', ['turnoTipo', 'urg', 'consul']],
       espanola: ['ciudadanía española', ['espQue']],
       codice: ['el codice fiscale italiano', ['cfSit']],
+      aire: ['la inscripción en el AIRE', ['aireSit', 'consul']],
       argentina: ['ciudadanía argentina', ['sitAr']],
       eeuu: ['una visa para Estados Unidos', ['eeuu', 'cuando']],
       oceania: ['una visa para Australia, Nueva Zelanda o Bali', ['destOc', 'pas']],
@@ -556,7 +559,7 @@
       text.textContent = msg;
       send.href = WA + encodeURIComponent(msg);
     }
-    var map = { 'ciudadania-italiana': 'italiana', 'juicio-ciudadania-italiana': 'juicio', 'ciudadania-espanola': 'espanola', 'visa-estados-unidos': 'eeuu', 'visas-oceania': 'oceania', 'turnos-consulado-italiano': 'turnos', 'beneficios-ciudadania-italiana': 'turnos', 'codice-fiscale': 'codice', 'tramites-argentinos-exterior': 'documentos' };
+    var map = { 'ciudadania-italiana': 'italiana', 'juicio-ciudadania-italiana': 'juicio', 'ciudadania-espanola': 'espanola', 'visa-estados-unidos': 'eeuu', 'visas-oceania': 'oceania', 'turnos-consulado-italiano': 'turnos', 'beneficios-ciudadania-italiana': 'turnos', 'codice-fiscale': 'codice', 'reclamo-aire': 'aire', 'tramites-argentinos-exterior': 'documentos' };
     var seg = location.pathname.split('/').filter(function (s) { return s && s !== 'index.html'; }).pop();
     if (map[seg]) sel.value = map[seg];
     sel.addEventListener('change', function () { build(); compose(); });
