@@ -379,7 +379,7 @@
         { k: 'celular', l: 'Celular', h: 'Con código de área. Te escribimos a este número.', t: 'tel', req: 1, ac: 'tel' }
       ]];
       // El correo solo en pasaporte: para la CIE la gestoría usa un correo propio (recibe el código OTP).
-      if (tram === 'pas') contacto[2].push({ k: 'email', l: men ? 'Correo electrónico del progenitor' : 'Correo electrónico', h: men ? 'El del progenitor italiano.' : 'Cada mayor de edad necesita un correo propio.', t: 'email', ac: 'email' });
+      if (pas) contacto[2].push({ k: 'email', l: men ? 'Correo electrónico del progenitor' : 'Correo electrónico', h: men ? 'El del progenitor italiano.' : 'Cada mayor de edad necesita un correo propio.', t: 'email', ac: 'email' });
       if (pas && !men) fin.push(
         { k: 'primer', l: '¿Es tu primer pasaporte italiano?', t: 'choice', o: SN, req: 1 },
         { k: 'pasAnt', l: 'Número del pasaporte anterior', t: 'text', req: 1, na: 'No lo tengo a mano', w: eq('primer', 'No') });
@@ -453,7 +453,7 @@
     }
     var st = { tram: '', kind: '', i: -1, d: {} };
     try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.d && TRAM[s.tram] && (!s.kind || KIND[s.kind])) st = s; } catch (e) {}
-    var hash = { '#pasaporte': 'pas', '#cie': 'cie', '#pasaporte-y-cie': 'pas', '#ciudadania': 'ciu' }[location.hash];
+    var hash = { '#pasaporte': 'pas', '#cie': 'cie', '#pasaporte-y-cie': 'ambos', '#ciudadania': 'ciu' }[location.hash];
     // Con #trámite en el enlace abre ese trámite (si había otro a medio cargar, empieza el nuevo). Sin #, retoma lo que estaba cargando o muestra el menú de trámites.
     if (hash && !(st.kind && st.i >= 0 && st.tram === hash)) { st.tram = hash; st.kind = ''; st.i = -1; }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
@@ -480,7 +480,7 @@
     }
     // La dirección muestra el trámite que se ve en pantalla: #pasaporte, #cie o #ciudadania (sin # en el menú de trámites).
     function syncHash() {
-      var h = { pas: '#pasaporte', cie: '#cie', ciu: '#ciudadania' }[st.tram] || '';
+      var h = { pas: '#pasaporte', cie: '#cie', ambos: '#pasaporte-y-cie', ciu: '#ciudadania' }[st.tram] || '';
       if (location.hash !== h) try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) {}
     }
     window.addEventListener('hashchange', function () { location.reload(); });
