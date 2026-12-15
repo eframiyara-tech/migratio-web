@@ -44,6 +44,13 @@ textarea{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px soli
 .save{font-size:12px;color:var(--ok);margin-left:6px}
 details summary{cursor:pointer;color:var(--soft);font-size:13px;margin-top:10px}
 .empty{color:var(--soft);text-align:center;padding:40px 0}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-bottom:4px}
+.doc{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fffdf9;color:var(--ink);text-decoration:none}
+.doc:hover{border-color:var(--navy)}
+.doc img{display:block;width:100%;height:170px;object-fit:contain;background:#f4f1ec}
+.doc span{display:block;font-size:12.5px;padding:5px 8px;word-break:break-word}
+.doc .sin{display:flex;align-items:center;justify-content:center;height:170px;background:#f4f1ec;color:var(--soft);font-size:13px}
+.docmsg{color:var(--soft);font-size:13px}
 @media (max-width:560px){.st{margin-left:0}.grid{grid-template-columns:1fr}}
 </style></head>
 <body>
@@ -66,6 +73,7 @@ var API = 'https://script.google.com/macros/s/AKfycbz7s0UPIiovK_RIibkm4n3O5BonLo
 function run(fn, args, ok){
   var body = { accion: fn, tok: TOK };
   if (fn === 'guardar') { body.filas = args[0]; body.estado = args[1]; body.nota = args[2]; }
+  if (fn === 'archivos') body.carpetas = args[0];
   var fallo = function(m){ if (/clave|bloquead/i.test(m)) pedir(m); else alert('Error: ' + m); };
   fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
     .then(function(r){ return r.json(); })
@@ -136,6 +144,7 @@ function tarjeta(p){
   p.carpetas.forEach(function(u, i){ h += '<a class="pri" href="' + esc(u) + '" target="_blank" rel="noopener">Abrir documentación' + (p.carpetas.length > 1 ? ' ' + (i + 1) : '') + '</a>'; });
   h += '<select data-act="estado">' + ESTADOS.map(function(e){ return '<option' + (e === p.estado ? ' selected' : '') + '>' + e + '</option>'; }).join('') + '</select>';
   h += '<button data-act="todo">Copiar todo</button><span class="save"></span></div>';
+  if (p.carpetas.length) h += '<h3>Documentación subida</h3><div class="docs-w">' + (DOCS[p.key] ? docsHtml(DOCS[p.key]) : '<p class="docmsg">Cargando…</p>') + '</div>';
   p.filas.forEach(function(f){
     var clave = f.campos.filter(function(x){ return CLAVE.test(x[0]); }), resto = f.campos.filter(function(x){ return !CLAVE.test(x[0]); });
     h += '<div class="tr"><div class="tr-h">' + esc(f.tramite) + ' · ' + esc(f.fecha) + '</div>';
@@ -146,6 +155,17 @@ function tarjeta(p){
   h += '<h3>Nota</h3><textarea data-act="nota" placeholder="Turno asignado, fecha, lo que falta…">' + esc(p.nota) + '</textarea>';
   h += '</div></article>';
   return h;
+}
+var DOCS = {};
+function docsHtml(l){
+  if (!l.length) return '<p class="docmsg">No hay archivos en la carpeta.</p>';
+  return '<div class="docs">' + l.map(function(a){ return '<a class="doc" href="' + esc(a.url) + '" target="_blank" rel="noopener">' + (a.img ? '<img src="' + esc(a.img) + '" alt="">' : '<div class="sin">Abrir archivo</div>') + '<span>' + esc(a.nombre) + '</span></a>'; }).join('') + '</div>';
+}
+function verDocs(card){
+  var p = persona(card), w = card.querySelector('.docs-w');
+  if (!w || DOCS[p.key] || w.getAttribute('data-c')) return;
+  w.setAttribute('data-c', '1');
+  run('archivos', [p.carpetas], function(l){ DOCS[p.key] = l || []; var w2 = document.querySelector('.card[data-k="' + CSS.escape(p.key) + '"] .docs-w'); if (w2) w2.innerHTML = docsHtml(DOCS[p.key]); });
 }
 function campo(x){ return '<div class="f" data-c="' + esc(x[1]) + '"><small>' + esc(x[0]) + '</small><span>' + esc(x[1]) + '</span></div>'; }
 
@@ -160,7 +180,7 @@ function guardar(p, card){
 document.addEventListener('click', function(e){
   var t = e.target;
   if (t.closest('.tab')) { filtro = t.closest('.tab').getAttribute('data-f'); pintar(); return; }
-  if (t.closest('.top')) { var c = t.closest('.card'), k = c.getAttribute('data-k'); abiertas[k] = !abiertas[k]; c.classList.toggle('open'); return; }
+  if (t.closest('.top')) { var c = t.closest('.card'), k = c.getAttribute('data-k'); abiertas[k] = !abiertas[k]; c.classList.toggle('open'); if (abiertas[k]) verDocs(c); return; }
   var f = t.closest('.f'); if (f) { copiar(f.getAttribute('data-c'), f); return; }
   if (t.getAttribute('data-act') === 'todo') {
     var p = persona(t);
