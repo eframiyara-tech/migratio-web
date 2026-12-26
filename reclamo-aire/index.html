@@ -112,7 +112,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5l4 4 4-4' fill='none' stroke='%2326243d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 4px center; background-size: 12px;
   }
-  .sf-f input:not([type=radio]):hover, .sf-f select:hover { border-bottom-color: var(--ink-soft); }
+  @media (hover: hover) and (pointer: fine) { .sf-f input:not([type=radio]):hover, .sf-f select:hover { border-bottom-color: var(--ink-soft); } }
   .sf-f input:not([type=radio]):focus, .sf-f select:focus { border-bottom-color: var(--navy); }
   .sf-f[data-bad] input:not([type=radio]), .sf-f[data-bad] select { border-bottom-color: var(--burgundy); }
   .sf-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -149,7 +149,7 @@
   .sf-err { color: var(--burgundy); font-size: .88rem; font-weight: 600; }
   .sf-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
   .sf-back, .sf-edit { min-height: 44px; padding: 0 4px; background: none; border: 0; font: inherit; font-size: .92rem; font-weight: 700; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .sf-back:hover, .sf-edit:hover { color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { .sf-back:hover, .sf-edit:hover { color: var(--ink); } }
   .sf-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .sf-pickb { display: flex; flex-direction: column; gap: 6px; min-height: 110px; padding: 22px; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: var(--radius); cursor: pointer; transition: border-color .2s ease, background-color .2s ease, transform .16s cubic-bezier(0.23, 1, 0.32, 1); }
   .sf-pick3 { grid-template-columns: repeat(3, 1fr); }
@@ -568,7 +568,7 @@
       ['genero', 'pasaporte'].forEach(function (n) { var f = form.querySelector('input[name="' + n + '"]'); var g = !!radio(n); bad(f, !g); if (!g) ok = false; });
       var anio = val('anio'); if (anio && !/^(19[5-9]\d|20[0-2]\d)$/.test(anio)) { bad(form.elements.anio, true); ok = false; } else bad(form.elements.anio, false);
       var chk = document.getElementById('ra-ok'); bad(chk, !chk.checked); if (!chk.checked) ok = false;
-      if (!ok) { err.textContent = 'Revisá los campos marcados.'; err.hidden = false; return; }
+      if (!ok) { err.textContent = 'Revisá los campos marcados.'; err.hidden = false; var b1 = form.querySelector('[data-bad] input, [data-bad] select'); if (b1) b1.focus(); return; }
       err.hidden = true; btn.disabled = true; btn.textContent = 'Enviando…';
       var data = {
         consulado: val('consulado'), nombre: val('nombre'), genero: radio('genero'), lugarNac: val('lugarNac'),
