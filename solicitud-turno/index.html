@@ -27,8 +27,8 @@
 <link rel="stylesheet" href="../site.css">
 <style>
   .sf-hero .wrap { padding-block: clamp(28px, 5vw, 52px); grid-template-columns: 1fr; }
-  .sf-hero h1 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.08; margin-bottom: 14px; max-width: 18ch; }
-  .sf-hero .lead { margin-bottom: 0; max-width: 58ch; }
+  .sf-hero h1 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.08; margin-bottom: 14px; max-width: 10.85em; }
+  .sf-hero .lead { margin-bottom: 0; max-width: 35.4em; }
   .sf-flow { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; max-width: 70ch; }
   .sf-flow li { display: flex; align-items: center; gap: 10px; font-size: .95rem; font-weight: 600; }
   .sf-flow b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--burgundy); color: var(--white); font-size: .85rem; }
@@ -74,7 +74,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5l4 4 4-4' fill='none' stroke='%2326243d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 4px center; background-size: 12px;
   }
-  .sf-f input:not([type=radio]):hover, .sf-f select:hover { border-bottom-color: var(--ink-soft); }
+  @media (hover: hover) and (pointer: fine) { .sf-f input:not([type=radio]):hover, .sf-f select:hover { border-bottom-color: var(--ink-soft); } }
   .sf-f input:not([type=radio]):focus, .sf-f select:focus { border-bottom-color: var(--navy); }
   .sf-f[data-bad] input:not([type=radio]), .sf-f[data-bad] select { border-bottom-color: var(--burgundy); }
   .sf-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -111,7 +111,7 @@
   .sf-err { color: var(--burgundy); font-size: .88rem; font-weight: 600; }
   .sf-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
   .sf-back, .sf-edit { min-height: 44px; padding: 0 4px; background: none; border: 0; font: inherit; font-size: .92rem; font-weight: 700; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .sf-back:hover, .sf-edit:hover { color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { .sf-back:hover, .sf-edit:hover { color: var(--ink); } }
   .sf-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .sf-pickb { display: flex; flex-direction: column; gap: 6px; min-height: 110px; padding: 22px; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: var(--radius); cursor: pointer; transition: border-color .2s ease, background-color .2s ease, transform .16s cubic-bezier(0.23, 1, 0.32, 1); }
   .sf-pick3 { grid-template-columns: repeat(3, 1fr); }
@@ -549,7 +549,7 @@
           input = el('input'); input.type = f.t;
           if (f.im) input.inputMode = f.im;
           if (f.t === 'number') { input.inputMode = 'numeric'; input.min = f.min; input.max = f.max; }
-          if (f.t === 'date') input.max = new Date().toISOString().slice(0, 10);
+          if (f.t === 'date') input.max = hoy(0);
           if (f.ac) input.autocomplete = f.ac;
           input.maxLength = 120; if (f.cf) { input.autocapitalize = 'characters'; input.spellcheck = false; }
         }
@@ -573,6 +573,8 @@
         if (box.hidden === on) { box.hidden = !on; if (!on) { delete st.d[f.k]; box.querySelectorAll('input, select').forEach(function (x) { if (x.type === 'radio' || x.type === 'checkbox') x.checked = false; else { x.value = ''; x.disabled = false; } }); } }
       });
     }
+    // Fecha local de hoy, o de hace n años, como AAAA-MM-DD (con toISOString, después de las 21 ya era mañana).
+    function hoy(n) { var d = new Date(), z = function (x) { return (x < 10 ? '0' : '') + x; }; return (d.getFullYear() - n) + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
     function check(f) {
       if (f.t === 'note' || f.t === 'cta') return '';
       var v = (st.d[f.k] || '').trim();
@@ -585,7 +587,12 @@
       }
       if (f.t === 'tel' && v.replace(/\D/g, '').length < 8) return 'Revisá el número: tiene que incluir el código de área.';
       if (f.t === 'number' && !(+v >= f.min && +v <= f.max)) return f.e || 'Ingresá la estatura en centímetros, por ejemplo 170.';
-      if (f.t === 'date' && !(/^\d{4}-\d{2}-\d{2}$/.test(v) && v <= new Date().toISOString().slice(0, 10) && v >= '1900-01-01')) return 'Revisá la fecha.';
+      if (f.t === 'date' && !(/^\d{4}-\d{2}-\d{2}$/.test(v) && v <= hoy(0) && v >= '1900-01-01')) return 'Revisá la fecha.';
+      // La edad tiene que coincidir con lo elegido en «¿Para quién es?». El turno de ciudadanía no distingue.
+      if (f.k === 'fechaNac' && st.tram !== 'ciu') {
+        if (st.kind === 'mayor' && v > hoy(18)) return 'Con esa fecha es menor de edad. Revisala o volvé y elegí «Menor de edad».';
+        if (st.kind === 'menor' && v <= hoy(18)) return 'Con esa fecha ya es mayor de edad. Revisala o volvé y elegí «Mayor de edad».';
+      }
       return '';
     }
     // Correos ya cargados en esta sesión, por persona: { 'NOMBRE APELLIDO': correo }.
