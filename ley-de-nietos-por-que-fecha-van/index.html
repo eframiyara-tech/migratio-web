@@ -329,7 +329,7 @@
       </div>
       <form class="sg-form" id="sg-rep" novalidate>
         <label class="pf"><span>Consulado</span><select id="rep-con"><option value="mendoza">Mendoza: me otorgaron la nacionalidad</option><option value="bahia-blanca">Bahía Blanca: me llegaron las credenciales</option></select></label>
-        <label class="pf"><span>Vía</span><select id="rep-via"><option value="">No sé</option><option>Anexo I</option><option>Anexo II</option><option>Anexo III</option><option>Anexo IV</option><option>Código Civil</option></select></label>
+        <label class="pf"><span>Vía</span><select id="rep-via"><option value="">No sé</option><option>Anexo I</option><option>Anexo II</option><option>Anexo III</option><option>Código Civil</option></select></label>
         <label class="pf"><span id="rep-l1">Entregué la carpeta el</span><input id="rep-pre" type="date" min="2022-10-21" required></label>
         <label class="pf"><span id="rep-l2">Me la otorgaron el</span><input id="rep-res" type="date" min="2023-01-01" required></label>
         <button class="btn btn-primary" type="submit">Enviar mi caso</button>
@@ -633,7 +633,7 @@
   // Arma los textos y tablas a partir de los casos. Lo usan el armado de la página y el navegador.
   function segRender(casos, estado) {
     var MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    var VIAS = ['Anexo I', 'Anexo II', 'Anexo III', 'Anexo IV', 'Código Civil'];
+    var VIAS = ['Anexo I', 'Anexo II', 'Anexo III', 'Código Civil'];
     function p(s) { return s.split('-').map(Number); }
     function dia(s) { return Date.parse(s + 'T00:00:00Z') / 864e5; }
     function fch(s) { var a = p(s); return ('0' + a[2]).slice(-2) + '/' + ('0' + a[1]).slice(-2) + '/' + a[0]; }
