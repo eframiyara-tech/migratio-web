@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <title>Ley de Nietos: por qué fecha va cada consulado · Migratio</title>
-<meta name="description" content="Qué carpetas de la Ley de Nietos resuelve hoy el Consulado de España en Mendoza y hasta qué fecha mandó credenciales Bahía Blanca, con casos reales.">
+<meta name="description" content="Calculá cuándo saldría tu nacionalidad en el Consulado de España en Mendoza o cuándo llegarían tus credenciales de Bahía Blanca, con casos reales.">
 <meta name="theme-color" content="#efe6d3">
 <link rel="icon" href="../favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=2">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="Migratio Gestoría">
 <meta property="og:title" content="Ley de Nietos: por qué fecha van Mendoza y Bahía Blanca">
-<meta property="og:description" content="Qué carpetas de la Ley de Nietos resuelve hoy el Consulado de España en Mendoza y hasta qué fecha mandó credenciales Bahía Blanca, con casos reales.">
+<meta property="og:description" content="Calculá cuándo saldría tu nacionalidad en el Consulado de España en Mendoza o cuándo llegarían tus credenciales de Bahía Blanca, con casos reales.">
 <meta property="og:url" content="https://migratiogestoria.com/ley-de-nietos-consulados/">
 <meta property="og:image" content="https://migratiogestoria.com/og-migratio.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Ley de Nietos: por qué fecha van Mendoza y Bahía Blanca",
-  "description": "Qué carpetas de la Ley de Nietos resuelve hoy el Consulado de España en Mendoza y hasta qué fecha mandó credenciales Bahía Blanca, con casos reales.",
+  "description": "Calculá cuándo saldría tu nacionalidad en el Consulado de España en Mendoza o cuándo llegarían tus credenciales de Bahía Blanca, con casos reales.",
   "url": "https://migratiogestoria.com/ley-de-nietos-consulados/",
   "datePublished": "2026-12-28",
   "dateModified": "2026-12-28",
@@ -70,7 +70,7 @@
 <link rel="stylesheet" href="../site.css">
 <style>
   .sg-nums { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 12px; margin: 0 0 32px; }
-  .sg-nums > div { background: var(--sand); border-radius: var(--radius); padding: 22px; }
+  .sg-nums > div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
   .sg-nums dt { font-weight: 600; font-size: .95rem; color: var(--burgundy); }
   .sg-nums dd { margin: 6px 0 8px; font-family: var(--f-display); font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.15; }
   .sg-nums p { color: var(--ink-soft); font-size: .92rem; }
@@ -89,6 +89,8 @@
   .sg-res:empty { display: none; }
   .sg-res { padding: 14px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
   .sg-res p + p { margin-top: 8px; }
+  .sg-big { font-family: var(--f-display); font-size: 1.5rem; line-height: 1.2; }
+  .sg-nota { font-size: .86rem; color: var(--ink-soft); }
   .sg-res a { font-weight: 700; color: var(--ink); }
   #oficial .check-list a { color: var(--ink); font-weight: 600; }
   @media (max-width: 760px) { .sg-nums, #mi-fecha .split, #oficial .split, #contar .split { grid-template-columns: 1fr; } .sg-table th, .sg-table td { padding-inline: 12px; } }
@@ -218,7 +220,7 @@
         <h1>Ley de Nietos: por qué fecha van Mendoza y Bahía Blanca</h1>
         <p class="lead" data-s="lead">En Mendoza se están resolviendo carpetas presentadas entre octubre y noviembre de 2024. En Bahía Blanca, las últimas credenciales llegaron a quienes pidieron turno hasta el 22 de julio de 2025. Son fechas que cuentan los propios solicitantes.</p>
         <div class="page-cta">
-          <a class="btn btn-primary" href="#mi-fecha">Comparar mi fecha</a>
+          <a class="btn btn-primary" href="#mi-fecha">Calcular mi fecha</a>
           <a class="btn btn-outline" href="#contar">Contar mi caso</a>
         </div>
         <p class="fine" style="margin-top:14px">Último control: <span data-s="mz-rev">28/12/2026</span>. Se revisa todas las semanas.</p>
@@ -227,7 +229,23 @@
     </div>
   </section>
 
-  <section id="mendoza" class="block">
+  <section id="mi-fecha" class="block">
+    <div class="wrap split">
+      <div class="head" style="margin-bottom:0">
+        <span class="mono kicker">Calculadora</span>
+        <h2>Calculá cuándo te tocaría</h2>
+        <p>Poné tu fecha y te damos un rango de meses según lo que tardaron los últimos casos.</p>
+      </div>
+      <form class="sg-form" id="sg-cmp" novalidate>
+        <label class="pf"><span>Consulado</span><select id="cmp-con"><option value="mendoza">Mendoza: cuándo sale mi nacionalidad</option><option value="bahia-blanca">Bahía Blanca: cuándo llegan mis credenciales</option></select></label>
+        <label class="pf"><span id="cmp-l">¿Cuándo entregaste la carpeta?</span><input id="cmp-fec" type="date" min="2022-10-21" max="2027-12-31" required></label>
+        <button class="btn btn-primary" type="submit">Calcular</button>
+        <div id="cmp-res" class="sg-res" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="mendoza" class="block alt">
     <div class="wrap">
       <div class="head">
         <span class="mono kicker">Consulado de España en Mendoza</span>
@@ -257,7 +275,7 @@
     </div>
   </section>
 
-  <section id="bahia-blanca" class="block alt">
+  <section id="bahia-blanca" class="block">
     <div class="wrap">
       <div class="head">
         <span class="mono kicker">Consulado de España en Bahía Blanca</span>
@@ -272,22 +290,6 @@
         </table>
       </div>
       <p class="fine">Último control: <span data-s="bb-rev">28/12/2026</span>. Los envíos salen en tandas, con semanas sin novedades entre una y otra. Si tu fecha ya pasó, revisá el correo no deseado.</p>
-    </div>
-  </section>
-
-  <section id="mi-fecha" class="block">
-    <div class="wrap split">
-      <div class="head" style="margin-bottom:0">
-        <span class="mono kicker">Tu fecha</span>
-        <h2>Compará tu fecha con los casos reportados</h2>
-        <p>En Mendoza, poné el día en que entregaste la carpeta. En Bahía Blanca, el día en que mandaste la solicitud de turno.</p>
-      </div>
-      <form class="sg-form" id="sg-cmp" novalidate>
-        <label class="pf"><span>Consulado</span><select id="cmp-con"><option value="mendoza">Mendoza: ya entregué la carpeta</option><option value="bahia-blanca">Bahía Blanca: espero credenciales</option></select></label>
-        <label class="pf"><span>Tu fecha</span><input id="cmp-fec" type="date" min="2022-10-21" max="2027-12-31" required></label>
-        <button class="btn btn-primary" type="submit">Comparar</button>
-        <div id="cmp-res" class="sg-res" role="status"></div>
-      </form>
     </div>
   </section>
 
@@ -340,8 +342,8 @@
           <p>Pasa seguido. Las carpetas salen más o menos por orden de presentación, pero una puede demorarse si falta un documento, si hay que corregir una partida o si se presentó en un consulado y resuelve otro.</p>
         </details>
         <details>
-          <summary>¿Puedo calcular cuándo me toca?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></summary>
-          <p>Solo como referencia. En estos grupos avisa el que ya tuvo respuesta y no el que sigue esperando, así que el avance real puede ser más lento que el que se ve en la tabla.</p>
+          <summary>¿Cómo se hace el cálculo?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></summary>
+          <p>En Mendoza sumamos a tu fecha la demora de las carpetas resueltas en los últimos dos meses. En Bahía Blanca medimos cuántos días de solicitudes avanzaron las credenciales y a qué ritmo. En los grupos avisa el que ya tuvo respuesta y no el que sigue esperando, así que el avance real puede ser más lento.</p>
         </details>
         <details>
           <summary>Ya debería haber salido y no tengo novedades. ¿Qué hago?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></summary>
@@ -656,7 +658,30 @@
     out['bb-rev'] = fch(rev['bahia-blanca']);
     out['bb-tb'] = fs.map(function (f) { var s = g[f].sort(), i = s[0], z = s[s.length - 1]; return '<tr><td>' + fch(f) + '</td><td>' + (i === z ? fch(i) : fch(i) + ' al ' + fch(z)) + '</td><td>' + s.length + '</td></tr>'; }).join('');
     out['lead'] = 'En Mendoza se están resolviendo carpetas presentadas entre ' + (p(a)[1] === p(b)[1] && p(a)[0] === p(b)[0] ? 'el ' + lar(a) + ' y el ' + lar(b) : mesesDe(a, b)) + '. En Bahía Blanca, las últimas credenciales llegaron a quienes pidieron turno hasta el ' + lar(bmax) + '. Son fechas que cuentan los propios solicitantes.';
-    return { html: out, mz: mz, bb: bb, max: { 'mendoza': max, 'bahia-blanca': bmax }, fch: fch, dia: dia };
+    // Mendoza: demora de los casos de los últimos 60 días, sin los extremos
+    var rec = mz.filter(function (c) { return dia(rev.mendoza) - dia(c.resuelto) <= 60; });
+    if (rec.length < 8) rec = mz.slice().sort(por('resuelto')).slice(-8);
+    var dd = rec.map(function (c) { return dia(c.resuelto) - dia(c.presentado); }).sort(function (x, y) { return x - y; });
+    var calc = { mza: [dd[Math.floor(dd.length * .1)], dd[Math.ceil(dd.length * .9) - 1]], n: rec.length };
+    // Bahía Blanca: días corridos que tardan en avanzar un día de solicitudes, en todo el período y en los últimos 5 meses
+    var fr = [], tope = '';
+    bb.slice().sort(por('resuelto')).forEach(function (c) { if (c.presentado > tope) { tope = c.presentado; if (fr.length && fr[fr.length - 1][0] === c.resuelto) fr[fr.length - 1][1] = tope; else fr.push([c.resuelto, tope]); } });
+    var u = fr[fr.length - 1], antes = fr.filter(function (x) { return dia(u[0]) - dia(x[0]) >= 150; }).pop() || fr[0];
+    function ritmo(x) { return (dia(u[0]) - dia(x[0])) / Math.max(1, dia(u[1]) - dia(x[1])); }
+    calc.bb = [ritmo(antes), ritmo(fr[0])].sort(function (x, y) { return x - y; });
+    calc.desde = u[0];
+    calc.avance = dia(u[1]) - dia(fr[0][1]); calc.inicio = fr[0][0];
+    // devuelve [desde, hasta] en días
+    function estimar(con, f) {
+      if (con === 'mendoza') return [dia(f) + calc.mza[0], dia(f) + calc.mza[1]];
+      var d = dia(f) - dia(bmax); return [dia(calc.desde) + d * calc.bb[0], dia(calc.desde) + d * calc.bb[1]];
+    }
+    function rango(a, b) {
+      a = new Date(a * 864e5); b = new Date(b * 864e5);
+      var A = MES[a.getUTCMonth()], B = MES[b.getUTCMonth()], y = a.getUTCFullYear(), z = b.getUTCFullYear();
+      return y === z ? (A === B ? 'en ' + A + ' de ' + y : 'entre ' + A + ' y ' + B + ' de ' + y) : 'entre ' + A + ' de ' + y + ' y ' + B + ' de ' + z;
+    }
+    return { html: out, mz: mz, bb: bb, max: { 'mendoza': max, 'bahia-blanca': bmax }, fch: fch, dia: dia, calc: calc, estimar: estimar, rango: rango };
   }
   (function () {
     var API = 'https://ugfwdlhgprtfyievjwgv.supabase.co/rest/v1/', KEY = 'sb_publishable_75053egNQNJSmA2RC8BSGQ_-MGFieB5';
@@ -672,22 +697,33 @@
     if (window.fetch) Promise.all([lee('seguimiento_casos?select=consulado,etapa,via,presentado,resuelto&order=resuelto.desc&limit=1000'), lee('seguimiento_estado?select=consulado,revisado')])
       .then(function (d) { if (d[0].length && d[1].length === 2) pinta(d[0], d[1]); }).catch(function () {});
 
+    var hoy = new Date(Date.now() - 108e5).toISOString().slice(0, 10); // hora de Argentina
     function wa(t) { return 'https://wa.me/5492616530445?text=' + encodeURIComponent(t); }
+    $('cmp-con').addEventListener('change', function () {
+      $('cmp-l').textContent = this.value === 'mendoza' ? '¿Cuándo entregaste la carpeta?' : '¿Cuándo mandaste la solicitud de turno?'; $('cmp-res').innerHTML = '';
+    });
     $('sg-cmp').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var con = $('cmp-con').value, f = $('cmp-fec').value, res = $('cmp-res'), mza = con === 'mendoza';
-      if (!f || $('cmp-fec').validity.rangeUnderflow || $('cmp-fec').validity.rangeOverflow) { res.innerHTML = '<p>Poné una fecha desde el 21/10/2022.</p>'; $('cmp-fec').focus(); return; }
-      var L = mza ? R.mz : R.bb, post = L.filter(function (c) { return c.presentado >= f; }).length, dif = R.dia(f) - R.dia(R.max[con]), txt;
-      var lug = mza ? 'Mendoza' : 'Bahía Blanca';
-      if (dif <= 0) txt = '<p><b>' + (mza ? 'Ya se resolvieron carpetas de tu fecha o posteriores' : 'Ya llegaron credenciales de tu fecha o posteriores') + '</b> (' + post + (post === 1 ? ' caso' : ' casos') + ').</p><p>' + (mza ? 'Si no tuviste novedades, conviene revisar si falta algún documento.' : 'Si no te llegaron, revisá el correo no deseado y que el mail de tu solicitud esté bien.') + '</p>';
-      else txt = '<p><b>Todavía no vimos casos de tu fecha.</b> El más avanzado es del ' + R.fch(R.max[con]) + ', ' + (dif === 1 ? 'un día antes' : dif + ' días antes') + ' que el tuyo.</p>' + (mza ? '' : '<p>Los envíos no tienen un ritmo parejo, así que esa diferencia no se puede pasar a tiempo de espera.</p>');
+      if (!f || $('cmp-fec').validity.rangeUnderflow || (!mza && f > '2025-10-22') || f > hoy) { res.innerHTML = '<p>' + (mza ? 'Poné una fecha entre el 21/10/2022 y hoy.' : 'Poné la fecha de tu solicitud. El plazo cerró el 22/10/2025.') + '</p>'; $('cmp-fec').focus(); return; }
+      var L = mza ? R.mz : R.bb, post = L.filter(function (c) { return c.presentado >= f; }).length, dif = R.dia(f) - R.dia(R.max[con]);
+      var hoyD = Math.floor((Date.now() - 108e5) / 864e5), e = R.estimar(con, f), ini = Math.max(e[0], hoyD), txt;
+      var casos = '(' + post + (post === 1 ? ' caso)' : ' casos)');
+      if (mza) {
+        var ms = [Math.round(R.calc.mza[0] / 30.44), Math.round(R.calc.mza[1] / 30.44)], dem = ms[0] === ms[1] ? ms[0] + ' meses' : 'entre ' + ms[0] + ' y ' + ms[1] + ' meses';
+        if (e[1] < hoyD) txt = '<p class="sg-big">Ya tendría que haber salido</p><p>Las últimas carpetas tardaron ' + dem + ' y la tuya ya pasó ese tiempo. Conviene revisar si falta algún documento.</p>';
+        else txt = '<p class="sg-big">Te tocaría ' + R.rango(ini, e[1]) + '</p><p>Es tu fecha más la demora de las últimas ' + R.calc.n + ' carpetas resueltas: ' + dem + '.' + (post ? ' Ya salieron carpetas de tu fecha o posteriores ' + casos + '.' : '') + '</p>' + (dif > 90 ? '<p>Tu fecha está ' + Math.round(dif / 30.44) + ' meses después de la más avanzada. Si la demora cambia, la estimación también.</p>' : '');
+      } else if (dif <= 0) txt = '<p class="sg-big">Ya llegaron credenciales de tu fecha</p><p>Hay reportes de solicitudes de ese día o posteriores ' + casos + '. Si no te llegaron, revisá el correo no deseado y que el mail de tu solicitud esté bien.</p>';
+      else {
+        txt = '<p class="sg-big">' + (e[1] < hoyD + 31 ? 'Podrían llegarte en las próximas tandas' : dif > 45 ? 'Al ritmo actual falta más de ' + (e[0] - hoyD >= 730 ? Math.floor((e[0] - hoyD) / 365) + ' años' : 'un año') : 'Te llegarían ' + R.rango(ini, e[1])) + '</p><p>Van por el ' + R.fch(R.max[con]) + '; ' + (dif === 1 ? 'falta un día' : 'faltan ' + dif + ' días') + ' de solicitudes hasta la tuya. Entre el ' + R.fch(R.calc.inicio) + ' y el ' + R.fch(R.calc.desde) + ' avanzaron ' + R.calc.avance + '.</p>' + (dif > 10 ? '<p>' + (dif > 45 ? 'Tu fecha está muy lejos de lo que ya salió como para darte un mes. Volvé a calcular cuando avancen más tandas.' : 'El ritmo cambia mucho de una tanda a otra: tomalo como orden de magnitud.') + '</p>' : '');
+      }
+      txt += '<p class="sg-nota">Estimación hecha con casos reportados. El consulado no publica plazos.</p>';
       var m = 'Hola, Migratio. ' + (mza ? 'Presenté mi carpeta de la Ley de Memoria Democrática en Mendoza el ' : 'Pedí turno por la Ley de Memoria Democrática en Bahía Blanca el ') + R.fch(f) + ' y necesito seguimiento.';
       res.innerHTML = txt + '<p><a href="' + wa(m) + '" target="_blank" rel="noopener">Pedir seguimiento de mi expediente</a></p>';
-      if (window.gtag) gtag('event', 'comparar_fecha', { consulado: con });
+      if (window.gtag) gtag('event', 'calcular_fecha', { consulado: con });
     });
 
-    var hoy = new Date(Date.now() - 108e5).toISOString().slice(0, 10); // hora de Argentina
-    $('rep-pre').max = $('rep-res').max = hoy;
+    $('cmp-fec').max = $('rep-pre').max = $('rep-res').max = hoy;
     $('rep-con').addEventListener('change', function () {
       var m = this.value === 'mendoza';
       $('rep-l1').textContent = m ? 'Entregué la carpeta el' : 'Mandé la solicitud el';
